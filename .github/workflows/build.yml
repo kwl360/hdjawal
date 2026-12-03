@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [nabd-app]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,3 +23,11 @@ jobs:
         with:
           name: nabd-tareq-apk
           path: nabd-tareq.apk
+      - name: Publish direct download link
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nabd-latest
+          name: تطبيق نبض طارق
+          body: تطبيق أندرويد لمحرر مجلة نبض طارق – مدرسة طارق بن زياد
+          files: nabd-tareq.apk
+          make_latest: false
